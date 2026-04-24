@@ -1,0 +1,36 @@
+# Environment variables
+
+.env 
+.env.*
+!.env.example
+
+#dependencies
+
+node_modules/
+
+#build outputs
+
+dist/
+build/
+.next/
+out/
+
+#typescript
+
+*.tsbuildinfo
+
+#logs
+
+logs/
+.log
+npm-debug.log
+pnpm-debug.log*
+yarn-debug.log*
+
+#os files
+
+.DS_Store
+Thumbs.db
+
+.idea/
+*.iml
