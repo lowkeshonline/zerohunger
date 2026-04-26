@@ -51,8 +51,14 @@ export const getMe = async (
   res: Response,
   next: NextFunction,
 ) => {
+  if (!res.locals.user) {
+    const error = new Error("Unauthorized request");
+    (error as any).statusCode = 403;
+    return next(error);
+  }
+
   try {
-    const userDetails = await getUserDetails(req.body);
+    const userDetails = await getUserDetails(res.locals.user);
 
     res.status(200).json({
       success: true,

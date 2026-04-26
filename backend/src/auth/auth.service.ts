@@ -10,10 +10,11 @@ interface UserData {
   phone: string;
   password: string;
   role: Role;
+  city: string;
 }
 
 export const signupUser = async (userData: UserData) => {
-  const { name, email, phone, password, role } = userData;
+  const { name, email, phone, password, role, city } = userData;
 
   const userExists = await User.findOne({ email });
 
@@ -26,6 +27,7 @@ export const signupUser = async (userData: UserData) => {
       phone,
       password: hashedPass,
       role,
+      city,
     });
 
     return {
@@ -33,6 +35,7 @@ export const signupUser = async (userData: UserData) => {
       email,
       phone,
       role,
+      city,
     };
   } else {
     const error = new Error("User already exists");
@@ -42,7 +45,9 @@ export const signupUser = async (userData: UserData) => {
   }
 };
 
-export const loginUser = async (userData: UserData) => {
+export const loginUser = async (
+  userData: Pick<UserData, "email" | "password">,
+) => {
   const { email, password } = userData;
 
   const user = await User.findOne({ email });
@@ -78,12 +83,11 @@ export const loginUser = async (userData: UserData) => {
 export const getUserDetails = async (userData: any) => {
   if (userData) {
     const user = await User.findOne({ _id: userData.sub }).select("-password");
-
     return user;
   } else {
     const error = new Error("Session Expired. Please login again");
     (error as any).statusCode = 401;
 
-    return error;
+    throw error;
   }
 };

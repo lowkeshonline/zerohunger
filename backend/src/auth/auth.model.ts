@@ -22,7 +22,11 @@ const userSchema = new mongoose.Schema(
     role: {
       type: String,
       enum: ["DONOR", "RECEIVER"],
-      default: "RECEIVER",
+      required: true,
+    },
+    city: {
+      type: String,
+      required: true,
     },
   },
   {

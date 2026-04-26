@@ -24,7 +24,7 @@ export const isAuth = (req: Request, res: Response, next: NextFunction) => {
   try {
     const decodedToken = jwt.verify(jwttoken, process.env.JWT_SECRET as string);
 
-    req.body = decodedToken;
+    res.locals.user = decodedToken;
     next();
   } catch (err) {
     const error = new Error("Incorrect or Expired token");

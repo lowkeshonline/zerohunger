@@ -56,3 +56,11 @@ A state machine connecting users via food posts
 
 Post: available → claimed → completed
 Claim: pending → approved/rejected
+
+## Added extra features
+
+### Location based feed for receiver
+
+1. The receiver should select their city(in a dropdown that displays all the cities in india) to get the posts on his feed related to that city. (Same applies for donor's posts feed as well)
+
+2. The posts should appear based on the user's selected city region

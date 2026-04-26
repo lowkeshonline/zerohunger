@@ -19,9 +19,13 @@ const postSchema = new mongoose.Schema(
       enum: ["AVAILABLE", "CLAIMED", "COMPLETED"],
       default: "AVAILABLE",
     },
-    donorID: {
+    donorId: {
       type: Schema.Types.ObjectId,
       ref: "User",
+      required: true,
+    },
+    city: {
+      type: String,
       required: true,
     },
   },
