@@ -1,6 +1,6 @@
 # 🥗 ZeroHunger
 
-ZeroHunger is a community-driven food sharing platform designed to reduce food waste by connecting people with excess food (Donors) to those who need it (Receivers). 
+ZeroHunger is a community-driven food sharing platform designed to reduce food waste by connecting people with excess food (Donors) to those who need it (Receivers).
 
 ## 🌟 Key Features
 
@@ -16,6 +16,7 @@ ZeroHunger is a community-driven food sharing platform designed to reduce food w
 ## 🚀 Tech Stack
 
 ### Frontend
+
 - **Framework**: React 18
 - **Styling**: Tailwind CSS
 - **State Management**: Zustand
@@ -24,6 +25,7 @@ ZeroHunger is a community-driven food sharing platform designed to reduce food w
 - **Notifications**: Sonner
 
 ### Backend
+
 - **Runtime**: Node.js
 - **Framework**: Express.js
 - **Database**: MongoDB (Mongoose)
@@ -46,12 +48,14 @@ zerohunger/
 ## 🛠️ Getting Started
 
 ### Prerequisites
+
 - Node.js (v18+)
 - pnpm (recommended) or npm
 - MongoDB Atlas account or local MongoDB instance
 - Google Cloud Console account (for OAuth)
 
 ### Backend Setup
+
 1. Navigate to the backend directory:
    ```bash
    cd backend
@@ -74,6 +78,7 @@ zerohunger/
    ```
 
 ### Frontend Setup
+
 1. Navigate to the frontend directory:
    ```bash
    cd frontend
@@ -102,8 +107,3 @@ zerohunger/
 4. **Claiming**: Receivers request to claim a post.
 5. **Approval**: Donors review claim requests and approve or reject them.
 6. **Completion**: Once approved, contact details are shared, and the donor marks the post as completed after pickup.
-
----
-
-## ⚖️ License
-Distributed under the MIT License.
