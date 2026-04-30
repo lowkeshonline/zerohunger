@@ -13,7 +13,7 @@ interface UserData {
   phone: string;
   password: string;
   role: Role;
-  city: string;
+  city?: string;
   address: string;
   image?: string;
 }
@@ -177,7 +177,13 @@ export const googleAuthUser = async (idToken: string, role?: Role) => {
     audience: process.env.GOOGLE_CLIENT_ID,
   });
   
-  const payload = ticket.getPayload();
+  if (!ticket) {
+    const error = new Error("Failed to verify Google token");
+    (error as any).statusCode = 401;
+    throw error;
+  }
+
+  const payload = (ticket as any).getPayload();
   if (!payload) {
     const error = new Error("Invalid Google token");
     (error as any).statusCode = 401;
