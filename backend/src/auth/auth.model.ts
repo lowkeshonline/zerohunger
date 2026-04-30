@@ -13,11 +13,11 @@ const userSchema = new mongoose.Schema(
     },
     phone: {
       type: String,
-      required: true,
+      default: "",
     },
     password: {
       type: String,
-      required: true,
+      // Optional for Google OAuth users
     },
     role: {
       type: String,
@@ -26,7 +26,15 @@ const userSchema = new mongoose.Schema(
     },
     city: {
       type: String,
-      required: true,
+      default: "",
+    },
+    address: {
+      type: String,
+      default: "",
+    },
+    image: {
+      type: String,
+      default: "",
     },
   },
   {

@@ -6,6 +6,7 @@ import {
   deletePostService,
   completePostService,
 } from "./post.service.js";
+import { createPostSchema, editPostSchema } from "./post.validation.js";
 
 export const createPost = async (
   req: Request,
@@ -19,12 +20,21 @@ export const createPost = async (
     return next(error);
   }
 
-  const postData = {
-    ...req.body,
-    donorId: res.locals.user.sub,
-  };
-
   try {
+    const parsed = createPostSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({
+        success: false,
+        message: "Validation Error",
+        errors: parsed.error.format(),
+      });
+    }
+
+    const postData = {
+      ...parsed.data,
+      donorId: res.locals.user.sub,
+    };
+
     const post = await createPostService(postData);
 
     res.status(201).json({
@@ -67,10 +77,25 @@ export const editPost = async (
   }
 
   const currentUserId = res.locals.user.sub;
-  const postId = req.query.id as string;  
+  const postId = req.query.id as string;
 
   try {
-    const editedPost = await editPostService(postId, currentUserId, req.body);
+    const parsed = editPostSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({
+        success: false,
+        message: "Validation Error",
+        errors: parsed.error.format(),
+      });
+    }
+
+    const editedPost = await editPostService(postId, currentUserId, parsed.data);
+
+    return res.status(201).json({
+      success: true,
+      message: "The post edit request was successful",
+      data: editedPost,
+    });
   } catch (err) {
     return next(err);
   }
@@ -108,7 +133,6 @@ export const completePost = async (
   res: Response,
   next: NextFunction,
 ) => {
-  // Only Donors can mark their own posts as completed
   if (res.locals.user.role !== "DONOR") {
     const error = new Error("Only donors can mark a post as completed");
     (error as any).statusCode = 403;

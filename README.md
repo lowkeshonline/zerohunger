@@ -1,66 +1,109 @@
-# Project Context
+# 🥗 ZeroHunger
 
-## Project Context (Concise & Clear)
+ZeroHunger is a community-driven food sharing platform designed to reduce food waste by connecting people with excess food (Donors) to those who need it (Receivers). 
 
-You are building a food sharing platform where people with excess food (donors) can connect with people who need it (receivers).
+## 🌟 Key Features
 
-## Core Idea
+- **🔐 Robust Authentication**: Dual-layer security with JWT-based sessions and Google OAuth integration.
+- **📍 Location-Based Feed**: Users can filter and view food posts specific to their city.
+- **🎭 Role-Based Access**: Specialized dashboards for Donors (to manage posts and claims) and Receivers (to browse and track claims).
+- **🛡️ Security First**: Implemented Express rate-limiting, Zod schema validation, and secure password hashing.
+- **🔔 Real-time Feedback**: Beautiful toast notifications using `sonner` for all major user actions.
+- **📱 Modern UI**: Fully responsive design built with React, Tailwind CSS, and Lucide icons.
 
-Reduce food waste by enabling real-time, trust-based food sharing between donors and receivers.
+---
 
-## System Overview
+## 🚀 Tech Stack
 
-🖥️ Frontend — React
+### Frontend
+- **Framework**: React 18
+- **Styling**: Tailwind CSS
+- **State Management**: Zustand
+- **Routing**: React Router DOM
+- **UI Components**: Radix UI / Shadcn
+- **Notifications**: Sonner
 
-User signup/login (Donor / Receiver)
-Feed of available food posts
-Claim button for receivers
-Dashboard for donors to manage claims
+### Backend
+- **Runtime**: Node.js
+- **Framework**: Express.js
+- **Database**: MongoDB (Mongoose)
+- **Validation**: Zod
+- **Authentication**: JWT & Google Auth Library
+- **Security**: Express Rate Limit & Bcrypt
 
-🛠️ Backend — Node.js + Express
+---
 
-Authentication (JWT-based)
-Food post creation & management
-Claim request system
-Approval workflow
-Role-based access (Donor / Receiver)
+## 📁 Project Structure
 
-🗄️ Database — MongoDB
+```text
+zerohunger/
+├── backend/          # Express API, MongoDB models, Auth logic
+└── frontend/         # React application, Zustand stores, Tailwind styles
+```
 
-Users (role: donor/receiver)
-FoodPosts (status: available/claimed/completed)
-Claims (status: pending/approved/rejected)
+---
 
-🔄 Core Flow
+## 🛠️ Getting Started
 
-User signs up as donor or receiver
-Donor creates a food post
-Receiver browses feed
-Receiver claims a post
-Donor approves a claim
-Receiver sees pickup details
-Donor marks post as completed
+### Prerequisites
+- Node.js (v18+)
+- pnpm (recommended) or npm
+- MongoDB Atlas account or local MongoDB instance
+- Google Cloud Console account (for OAuth)
 
-🎯 Key Features
+### Backend Setup
+1. Navigate to the backend directory:
+   ```bash
+   cd backend
+   ```
+2. Install dependencies:
+   ```bash
+   pnpm install
+   ```
+3. Create a `.env` file and add the following:
+   ```env
+   PORT=3000
+   MONGO_URI=your_mongodb_connection_string
+   JWT_SECRET=your_jwt_secret
+   GOOGLE_CLIENT_ID=your_google_client_id
+   FRONTEND_URL=http://localhost:5173
+   ```
+4. Start the development server:
+   ```bash
+   pnpm run dev
+   ```
 
-Role-based system
-Real-time-like claim flow
-Controlled visibility (limited → full details after approval)
-Simple state transitions (post + claim)
+### Frontend Setup
+1. Navigate to the frontend directory:
+   ```bash
+   cd frontend
+   ```
+2. Install dependencies:
+   ```bash
+   pnpm install
+   ```
+3. Create a `.env` file and add the following:
+   ```env
+   VITE_API_URL=http://localhost:3000/api
+   VITE_GOOGLE_CLIENT_ID=your_google_client_id
+   ```
+4. Start the development server:
+   ```bash
+   pnpm run dev
+   ```
 
-🧭 Mental Model
+---
 
-This system is essentially:
+## 🧭 System Workflow
 
-A state machine connecting users via food posts
+1. **Sign Up**: Users choose a role (Donor or Receiver) during account creation.
+2. **Post Creation**: Donors create food posts which are automatically tagged with their city.
+3. **Discovery**: Receivers select their city to view a tailored feed of available food.
+4. **Claiming**: Receivers request to claim a post.
+5. **Approval**: Donors review claim requests and approve or reject them.
+6. **Completion**: Once approved, contact details are shared, and the donor marks the post as completed after pickup.
 
-Post: available → claimed → completed
-Claim: pending → approved/rejected
+---
 
-## Added extra features
-
-### Location based feed for receiver
-
-1. The receiver should select their city(in a dropdown that displays all the cities in india) to get the posts on his feed related to that city. (Same applies for donor's posts feed as well)
-
-2. The posts should appear based on the user's selected city region
+## ⚖️ License
+Distributed under the MIT License.

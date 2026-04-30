@@ -5,7 +5,7 @@ import {
   rejectClaimService,
   getClaimsService,
 } from "./claim.service.js";
-
+import { createClaimSchema } from "./claim.validation.js";
 
 export const createClaim = async (
   req: Request,
@@ -19,7 +19,16 @@ export const createClaim = async (
   }
 
   try {
-    const { postId } = req.body;
+    const parsed = createClaimSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({
+        success: false,
+        message: "Validation Error",
+        errors: parsed.error.format(),
+      });
+    }
+
+    const { postId } = parsed.data;
     const receiverId = res.locals.user.sub;
 
     const newClaim = await createClaimService(postId, receiverId);
@@ -61,13 +70,11 @@ export const approveClaim = async (
   }
 };
 
-// ── PATCH /api/claims/reject — Donor rejects a claim ────────────────────────
 export const rejectClaim = async (
   req: Request,
   res: Response,
   next: NextFunction,
 ) => {
-  // Only Donors can reject claims
   if (res.locals.user.role !== "DONOR") {
     const error = new Error("Only donors can reject claims");
     (error as any).statusCode = 403;
@@ -90,7 +97,6 @@ export const rejectClaim = async (
   }
 };
 
-// ── GET /api/claims — Get claims relevant to the current user ───────────────
 export const getClaims = async (
   req: Request,
   res: Response,

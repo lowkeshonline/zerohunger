@@ -18,7 +18,6 @@ router.patch("/", isAuth, editPost);
 
 router.delete("/", isAuth, deletePost);
 
-// Donor marks a CLAIMED post as COMPLETED after the food has been picked up
 router.patch("/complete", isAuth, completePost);
 
 export default router;
