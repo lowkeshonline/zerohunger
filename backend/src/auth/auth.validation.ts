@@ -6,8 +6,7 @@ export const signupSchema = z.object({
   phone: z.string().min(10, "Phone number must be at least 10 digits"),
   password: z.string().min(6, "Password must be at least 6 characters long"),
   role: z.enum(["DONOR", "RECEIVER"], {
-    required_error: "Role is required",
-    invalid_type_error: "Role must be either DONOR or RECEIVER",
+    message: "Role must be either DONOR or RECEIVER",
   }),
   address: z.string().min(5, "Address must be at least 5 characters long"),
 });
