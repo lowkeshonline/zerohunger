@@ -36,7 +36,7 @@ interface FeedState {
   addClaim: (postId: string) => void;
 }
 
-export const useFeedStore = create<FeedState>((set, get) => ({
+export const useFeedStore = create<FeedState>((set) => ({
   posts: [],
   loading: true,
   claimedIds: new Set(),

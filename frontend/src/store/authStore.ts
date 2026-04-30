@@ -8,6 +8,8 @@ export interface AuthUser {
   name?: string;
   image?: string;
   city?: string;
+  phone?: string;
+  address?: string;
 }
 
 interface AuthState {
