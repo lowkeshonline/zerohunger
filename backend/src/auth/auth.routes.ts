@@ -1,14 +1,15 @@
 import { Router } from "express";
 import { signup, login, getMe, updateCity, getCities, updateProfile, googleLogin } from "./auth.controller.js";
 import { isAuth } from "../middlewares/isAuth.js";
+import { authLimiter } from "../middlewares/rateLimiter.js";
 
 const router: Router = Router();
 
-router.post("/signup", signup);
+router.post("/signup", authLimiter, signup);
 
-router.post("/login", login);
+router.post("/login", authLimiter, login);
 
-router.post("/google", googleLogin);
+router.post("/google", authLimiter, googleLogin);
 
 router.get("/me", isAuth, getMe);
 

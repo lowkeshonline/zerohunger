@@ -22,7 +22,7 @@ app.use(
 app.use(express.json());
 app.use(generalLimiter);
 
-app.use("/api/auth", authLimiter, authRoutes);
+app.use("/api/auth", authRoutes);
 
 app.use("/api/posts", postRoutes);
 
