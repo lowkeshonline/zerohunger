@@ -277,20 +277,46 @@ export default function ReceiverDashboard() {
         className="sticky top-0 z-50 border-b"
         style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
       >
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          {/* Logo */}
-          <Link to="/feed" className="flex items-center gap-2">
-            <Leaf className="h-5 w-5" style={{ color: "var(--primary)" }} fill="currentColor" />
-            <span
-              className="text-lg font-bold tracking-tight"
-              style={{ color: "var(--primary)", fontFamily: "var(--font-heading)" }}
-            >
-              ZeroHunger
-            </span>
-          </Link>
+        <div className="max-w-6xl mx-auto px-4 md:px-6 min-h-[64px] flex flex-col md:flex-row md:items-center justify-between gap-3 py-3 md:py-0">
+          {/* Logo & Mobile Actions */}
+          <div className="flex items-center justify-between w-full md:w-auto">
+            <Link to="/feed" className="flex items-center gap-2">
+              <Leaf className="h-5 w-5" style={{ color: "var(--primary)" }} fill="currentColor" />
+              <span
+                className="text-lg font-bold tracking-tight"
+                style={{ color: "var(--primary)", fontFamily: "var(--font-heading)" }}
+              >
+                ZeroHunger
+              </span>
+            </Link>
 
-          {/* Center nav */}
-          <nav className="flex items-center gap-1">
+            {/* Mobile Actions: avatar + logout */}
+            <div className="flex items-center gap-3 md:hidden">
+              <Link
+                to="/edit-profile"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-white hover:opacity-80 transition-opacity overflow-hidden"
+                style={{ backgroundColor: "var(--primary)" }}
+                title="Edit Profile"
+              >
+                {user?.image ? (
+                  <img src={user.image} alt={user.name} className="w-full h-full object-cover" />
+                ) : (
+                  <User className="h-4 w-4" />
+                )}
+              </Link>
+              <button
+                onClick={handleLogout}
+                className="flex items-center gap-1.5 text-sm font-medium hover:opacity-70 transition-opacity"
+                style={{ color: "var(--text-muted)", fontFamily: "var(--font-label)" }}
+              >
+                <LogOut className="h-4 w-4" />
+                <span className="hidden sm:inline">Logout</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Nav links */}
+          <nav className="flex items-center justify-center sm:justify-start gap-1 w-full md:w-auto">
             {[
               { label: "Explore", to: "/feed", active: false },
               { label: "My Claims", to: "/my-claims", active: true },
@@ -298,7 +324,7 @@ export default function ReceiverDashboard() {
               <Link
                 key={to}
                 to={to}
-                className="px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+                className="px-4 py-2 rounded-lg text-sm font-medium transition-colors text-center flex-1 sm:flex-initial"
                 style={{
                   color: active ? "var(--primary)" : "var(--text-muted)",
                   backgroundColor: active ? "var(--secondary)" : "transparent",
@@ -310,8 +336,8 @@ export default function ReceiverDashboard() {
             ))}
           </nav>
 
-          {/* Right */}
-          <div className="flex items-center gap-3">
+          {/* Desktop Right: avatar + logout */}
+          <div className="hidden md:flex items-center gap-3">
             <Link
               to="/edit-profile"
               className="w-8 h-8 rounded-full flex items-center justify-center text-white hover:opacity-80 transition-opacity overflow-hidden"

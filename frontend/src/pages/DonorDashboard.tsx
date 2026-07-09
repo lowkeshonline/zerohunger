@@ -594,6 +594,8 @@ export default function DonorDashboard() {
 
   // editingPost is UI-local — not shared across pages
   const [editingPost, setEditingPost] = useState<Post | null>(null);
+  const [viewAllOpen, setViewAllOpen] = useState(false);
+  const [showCitySelect, setShowCitySelect] = useState(false);
 
   useEffect(() => {
     fetchPosts();
@@ -609,7 +611,7 @@ export default function DonorDashboard() {
   };
 
   const pendingClaims = claims.filter((c) => c.status === "PENDING");
-  const activePosts = posts.filter((p) => p.status !== "COMPLETED");
+  const activePosts = posts.filter((p) => p.status !== "COMPLETED" && (!city || p.city === city));
 
   return (
     <div
@@ -624,9 +626,9 @@ export default function DonorDashboard() {
           borderColor: "var(--border)",
         }}
       >
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          {/* Logo & City Input */}
-          <div className="flex items-center gap-4 flex-shrink-0">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 min-h-[64px] flex flex-col md:flex-row md:items-center justify-between gap-3 py-3 md:py-0">
+          {/* Logo & Mobile Actions */}
+          <div className="flex items-center justify-between w-full md:w-auto">
             <Link to="/dashboard" className="flex items-center gap-2">
               <Leaf
                 className="h-5 w-5"
@@ -644,60 +646,126 @@ export default function DonorDashboard() {
               </span>
             </Link>
 
-            <div className="relative w-44">
-              <MapPin
-                className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 z-10 pointer-events-none"
-                style={{ color: "var(--text-muted)" }}
-              />
-              <select
-                value={city}
-                onChange={(e) => changeCity(e.target.value)}
-                className="w-full pl-8 pr-8 h-8 text-xs rounded-full border bg-clip-padding transition-all focus:outline-none appearance-none cursor-pointer"
+            {/* Mobile Actions: avatar + logout */}
+            <div className="flex items-center gap-3 md:hidden">
+              <Link
+                to="/edit-profile"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold text-white hover:opacity-80 transition-opacity overflow-hidden"
+                style={{ backgroundColor: "var(--primary)" }}
+                title="Edit Profile"
+              >
+                {user?.image ? (
+                  <img
+                    src={user.image}
+                    alt={user.name}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <User className="h-4 w-4" />
+                )}
+              </Link>
+              <button
+                onClick={handleLogout}
+                className="flex items-center gap-1.5 text-sm font-medium transition-opacity hover:opacity-70"
+                style={{
+                  color: "var(--text-muted)",
+                  fontFamily: "var(--font-label)",
+                }}
+              >
+                <LogOut className="h-4 w-4" />
+                <span className="hidden sm:inline">Logout</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Bottom Row / Middle: Dropdown & Navigation */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between md:justify-end gap-3 w-full md:w-auto flex-grow md:flex-grow-0">
+            {(showCitySelect || !city) ? (
+              <div className="relative w-full sm:w-44 flex items-center gap-1">
+                <div className="relative flex-1">
+                  <MapPin
+                    className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 z-10 pointer-events-none"
+                    style={{ color: "var(--text-muted)" }}
+                  />
+                  <select
+                    value={city}
+                    autoFocus={!!city}
+                    onChange={(e) => {
+                      changeCity(e.target.value);
+                      setShowCitySelect(false);
+                    }}
+                    onBlur={() => {
+                      if (city) setShowCitySelect(false);
+                    }}
+                    className="w-full pl-8 pr-8 h-9 text-xs rounded-full border bg-clip-padding transition-all focus:outline-none appearance-none cursor-pointer"
+                    style={{
+                      borderColor: "var(--border)",
+                      backgroundColor: "var(--surface)",
+                      color: city ? "var(--text-main)" : "var(--text-muted)",
+                    }}
+                  >
+                    {!city && (
+                      <option value="" disabled>
+                        Select city
+                      </option>
+                    )}
+                    <option value="">All Cities</option>
+                    {citiesDatabase.map((item, idx) => (
+                      <option key={idx} value={item.city}>
+                        {item.city}, {item.state}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 z-10 pointer-events-none"
+                    style={{ color: "var(--text-muted)" }}
+                  />
+                </div>
+              </div>
+            ) : (
+              <div
+                className="flex items-center justify-center gap-1.5 px-4 h-9 rounded-full border text-xs font-semibold flex-shrink-0"
                 style={{
                   borderColor: "var(--border)",
                   backgroundColor: "var(--surface)",
                   color: city ? "var(--text-main)" : "var(--text-muted)",
                 }}
               >
-                <option value="" disabled>
-                  Select city
-                </option>
-                {citiesDatabase.map((item, idx) => (
-                  <option key={idx} value={item.city}>
-                    {item.city}, {item.state}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 z-10 pointer-events-none"
-                style={{ color: "var(--text-muted)" }}
-              />
-            </div>
+                <MapPin className="h-4 w-4" style={{ color: "var(--primary)" }} />
+                <span>{city || "All Cities"}</span>
+                <button
+                  onClick={() => setShowCitySelect(true)}
+                  className="ml-2 px-2 py-0.5 rounded-md hover:bg-gray-100 text-[10px] font-bold text-gray-500 uppercase tracking-wider transition-colors border"
+                  style={{ borderColor: "var(--border)" }}
+                >
+                  Change
+                </button>
+              </div>
+            )}
+
+            <nav className="flex items-center justify-center sm:justify-start gap-1">
+              {[
+                { label: "Explore", to: "/feed" },
+                { label: "Dashboard", to: "/dashboard", active: true },
+              ].map(({ label, to, active }) => (
+                <Link
+                  key={to}
+                  to={to}
+                  className="px-4 py-2 rounded-lg text-sm font-medium transition-colors text-center flex-1 sm:flex-initial"
+                  style={{
+                    color: active ? "var(--primary)" : "var(--text-muted)",
+                    backgroundColor: active ? "var(--secondary)" : "transparent",
+                    fontFamily: "var(--font-label)",
+                  }}
+                >
+                  {label}
+                </Link>
+              ))}
+            </nav>
           </div>
 
-          {/* Center nav */}
-          <nav className="flex items-center gap-1">
-            {[
-              { label: "Explore", to: "/feed" },
-              { label: "Dashboard", to: "/dashboard", active: true },
-            ].map(({ label, to, active }) => (
-              <Link
-                key={to}
-                to={to}
-                className="px-4 py-2 rounded-lg text-sm font-medium transition-colors"
-                style={{
-                  color: active ? "var(--primary)" : "var(--text-muted)",
-                  backgroundColor: active ? "var(--secondary)" : "transparent",
-                  fontFamily: "var(--font-label)",
-                }}
-              >
-                {label}
-              </Link>
-            ))}
-          </nav>
-
-          {/* Right: avatar + logout */}
-          <div className="flex items-center gap-3">
+          {/* Desktop Right: avatar + logout */}
+          <div className="hidden md:flex items-center gap-3">
             <Link
               to="/edit-profile"
               className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold text-white hover:opacity-80 transition-opacity overflow-hidden"
@@ -762,9 +830,10 @@ export default function DonorDashboard() {
                   fontFamily: "var(--font-heading)",
                 }}
               >
-                Active Posts
+                Active Posts in {city}
               </h2>
               <button
+                onClick={() => setViewAllOpen(true)}
                 className="flex items-center gap-1 text-sm font-semibold hover:underline"
                 style={{
                   color: "var(--primary)",
@@ -1080,6 +1149,87 @@ export default function DonorDashboard() {
           </p>
         </div>
       </footer>
+
+      <Dialog open={viewAllOpen} onOpenChange={setViewAllOpen}>
+        <DialogContent
+          className="sm:max-w-2xl max-h-[80vh] overflow-y-auto"
+          style={{ backgroundColor: "var(--surface)" }}
+        >
+          <DialogHeader>
+            <DialogTitle
+              className="text-xl font-bold"
+              style={{
+                color: "var(--text-main)",
+                fontFamily: "var(--font-heading)",
+              }}
+            >
+              All My Donations Posts ({posts.length})
+            </DialogTitle>
+          </DialogHeader>
+          <div className="flex flex-col gap-4 mt-4">
+            {posts.length === 0 ? (
+              <p className="text-center text-sm py-10" style={{ color: "var(--text-muted)" }}>
+                You haven't posted any donations yet.
+              </p>
+            ) : (
+              posts.map((post) => (
+                 <div
+                  key={post._id}
+                  className="rounded-xl border p-4 flex items-center justify-between gap-4"
+                  style={{
+                    backgroundColor: "var(--surface)",
+                    borderColor: "var(--border)",
+                  }}
+                >
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 mb-1 flex-wrap">
+                      <h4 className="text-sm font-bold truncate" style={{ color: "var(--text-main)" }}>
+                        {post.title}
+                      </h4>
+                      <StatusBadge status={post.status} />
+                    </div>
+                    <p className="text-xs mb-2 line-clamp-2" style={{ color: "var(--text-muted)" }}>
+                      {post.description}
+                    </p>
+                    <div className="flex items-center gap-3 text-[11px] font-medium" style={{ color: "var(--text-muted)" }}>
+                      <span className="flex items-center gap-1">
+                        <MapPin className="h-3 w-3" />
+                        {post.city}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Clock className="h-3 w-3" />
+                        {new Date(post.createdAt).toLocaleDateString()}
+                      </span>
+                    </div>
+                  </div>
+                  {/* Actions */}
+                  <div className="flex items-center gap-2 flex-shrink-0">
+                    <button
+                      onClick={() => {
+                        setEditingPost(post);
+                        setViewAllOpen(false);
+                      }}
+                      className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+                      style={{ color: "var(--text-muted)" }}
+                      title="Edit post"
+                    >
+                      <Pencil className="h-4 w-4" />
+                    </button>
+                    <button
+                      onClick={() => deletePost(post._id)}
+                      className="p-2 rounded-lg hover:bg-red-50 transition-colors"
+                      style={{ color: "var(--danger)" }}
+                      title="Delete post"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <EditFoodDialog
         post={editingPost}

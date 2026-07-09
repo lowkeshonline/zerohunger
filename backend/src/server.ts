@@ -11,11 +11,22 @@ import { generalLimiter, authLimiter } from "./middlewares/rateLimiter.js";
 config();
 
 const app = express();
+app.set("trust proxy", 1); // Trust Render's load balancer
 const PORT = process.env.PORT;
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "http://localhost:5174",
+  "http://127.0.0.1:5174",
+];
+if (process.env.FRONTEND_URL) {
+  allowedOrigins.push(process.env.FRONTEND_URL);
+}
 
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    origin: allowedOrigins,
     credentials: true,
   }),
 );
